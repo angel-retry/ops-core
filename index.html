@@ -125,6 +125,59 @@
         .stat-bar { background: #fff; border-bottom: 1px solid #eee; }
         .stat-item { padding: 10px; text-align: center; border-right: 1px solid #f0f0f0; }
         .x-small { font-size: 11px; }
+
+        /* 留言板風格核心 CSS */
+    .message-board {
+        height: calc(100vh - 520px);
+        min-height: 300px;
+        overflow-y: auto;
+        background: #ffffff;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 0; /* 移除內距，讓留言撐滿 */
+    }
+
+    .comment-item {
+        padding: 15px 20px;
+        border-bottom: 1px solid #f0f0f0;
+        transition: background 0.2s;
+    }
+
+    .comment-item:hover {
+        background-color: #fafafa;
+    }
+
+    .comment-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+    }
+
+    .comment-user {
+        font-weight: 700;
+        color: #333;
+        font-size: 13px;
+    }
+
+    .comment-time {
+        font-size: 11px;
+        color: #999;
+    }
+
+    .comment-body {
+        color: #555;
+        line-height: 1.6;
+        font-size: 13.5px;
+        word-break: break-all;
+    }
+
+    .comment-badge {
+        font-size: 10px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        margin-left: 8px;
+    }
     </style>
 </head>
 <body>
@@ -233,7 +286,13 @@
 
         <div class="col-md-8 col-lg-9 content-area p-4 d-flex flex-column">
             <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
-                <h2 class="h4 mb-0 fw-bold">詳情：<span id="target-no" class="text-primary">I260415007</span></h2>
+                <div>
+                    <h2 class="h4 mb-1 fw-bold">詳情：<span id="target-no" class="text-primary">I230524006</span></h2>
+                    <div class="text-muted small">
+                        <span class="badge bg-secondary me-2">量產</span>
+                        <span>接單廠別：LJ-VN</span> | <span>項次：1</span>
+                    </div>
+                </div>
                 <div class="d-flex gap-2">
                     <button class="btn btn-outline-danger btn-sm" onclick="alert('請使用列表側邊欄進行作廢確認')">作廢</button>
                     <button class="btn btn-success px-4 fw-bold shadow-sm" onclick="alert('請使用列表側邊欄進行結案')">快速結案</button>
@@ -241,32 +300,140 @@
             </div>
 
             <div class="card border-0 bg-light shadow-sm mb-4 rounded-3">
-                <div class="card-body p-3">
-                    <div class="row g-3">
-                        <div class="col-md-3"><strong>客戶單號</strong><br><span>I250625002</span></div>
-                        <div class="col-md-3"><strong>顏色幅寬</strong><br><span>44" 220 11300KG</span></div>
-                        <div class="col-md-3"><strong>項別</strong><br><span class="badge bg-white text-dark border">LJ-IN / 胚布</span></div>
-                        <div class="col-md-3"><strong>備註</strong><br><span class="text-muted x-small">HS CODE 6005.35.00...</span></div>
+                <div class="card-body p-4">
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-3">
+                            <label class="text-muted x-small d-block fw-bold mb-1">客戶採購單號</label>
+                            <span class="fw-bold">I230524006</span>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="text-muted x-small d-block fw-bold mb-1">品牌</label>
+                            <span class="badge bg-dark">NIKE</span>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="text-muted x-small d-block fw-bold mb-1">材料項別 / 名稱</label>
+                            <span class="d-block">胚布 / LJ-M0151-EPM5</span>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="text-muted x-small d-block fw-bold mb-1">訂購數量</label>
+                            <span class="h6 mb-0 fw-bold text-success">413 KG</span>
+                        </div>
                     </div>
+
+                    <hr class="text-muted opacity-25">
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-3">
+                            <label class="text-muted x-small d-block fw-bold mb-1">規格 (顏色幅寬/碼重)</label>
+                            <span>58" / 280</span>
+                        </div>
+                        <div class="col-md-9">
+                            <label class="text-muted x-small d-block fw-bold mb-1">重要備註 (Remark)</label>
+                            <div class="p-3 bg-primary-subtle rounded border border-primary-subtle text-primary-emphasis x-small" style="line-height: 1.5; letter-spacing: 0.5px;">
+                                <i class="bi bi-info-circle-fill me-2"></i>
+                                <strong>HS CODE 6005.35.00</strong> FOR IY ADDITIONAL FORECAST ON JUN 81 KG & JUL 332 KG SEND BY SEA (ETD 5/26)
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row g-4 mt-1">
+                        <div class="col-md-3">
+                            <label class="text-muted x-small d-block fw-bold mb-1">接單 / 異動時間</label>
+                            <span class="x-small">--- / ---</span>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="text-muted x-small d-block fw-bold mb-1">累積結開數量</label>
+                            <span class="x-small fw-bold">0 KG</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-top">
+                        <div class="row g-4 align-items-center">
+                            <div class="col-md-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-white border rounded p-2 me-3 shadow-sm">
+                                        <i class="bi bi-calendar-check text-success"></i>
+                                    </div>
+                                    <div>
+                                        <label class="text-muted x-small d-block fw-bold mb-0">最後結關日</label>
+                                        <span class="fw-bold text-dark">2026/04/20</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-white border rounded p-2 me-3 shadow-sm">
+                                        <i class="bi bi-box-seam text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <label class="text-muted x-small d-block fw-bold mb-0">累計結關數量</label>
+                                        <span class="fw-bold text-primary">350 / 413 <small class="text-muted">KG</small></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="text-muted x-small d-block fw-bold mb-1">結案進度 (85%)</label>
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar bg-success" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+
+            <div class="flex-grow-1 d-flex flex-column" style="min-height: 0;">
+                <div class="message-board mb-3 shadow-sm" id="chat-stream">
+                    
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div>
+                                <span class="comment-user">東昇 - 王小明 (生管)</span>
+                                <span class="badge bg-light text-dark border comment-badge">外部夥伴</span>
+                            </div>
+                            <span class="comment-time">2026/04/22 10:15</span>
+                        </div>
+                        <div class="comment-body">
+                            關於訂單 I230524006，目前胚布端回報染整進度稍有落後，預計會比 ETD 晚 2 天出貨，請業務端先行知會客戶。
+                        </div>
+                    </div>
+
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div>
+                                <span class="comment-user text-primary">你 (系統管理員)</span>
+                            </div>
+                            <span class="comment-time">2026/04/22 11:30</span>
+                        </div>
+                        <div class="comment-body">
+                            收到回報。請隨時更新實際裝船日，若有 HS CODE 異動也請一併通知，以便進行後續報關作業。
+                        </div>
+                    </div>
+
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div>
+                                <span class="comment-user">LJ-VN - 陳大華 (現場)</span>
+                                <span class="badge bg-info-subtle text-info-emphasis border-info-subtle comment-badge">廠區</span>
+                            </div>
+                            <span class="comment-time">2026/04/22 14:05</span>
+                        </div>
+                        <div class="comment-body">
+                            現場已確認規格 58" / 280 碼重無誤，正準備入庫作業。
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="input-group shadow-sm border rounded-3 bg-white">
+                    <textarea class="form-control border-0 px-3 py-3" rows="1" placeholder="在此輸入留言或工作註記..." style="resize:none; font-size: 13px;"></textarea>
+                    <button class="btn btn-primary px-4 border-0">發表留言</button>
                 </div>
             </div>
 
-            <div class="flex-grow-1 d-flex flex-column" style="min-height: 0;">
-                <div class="chat-box mb-3 flex-grow-1 shadow-inner" id="chat-stream">
-                    <div class="d-flex mb-4">
-                        <div class="bg-secondary text-white rounded-circle me-3 d-flex align-items-center justify-content-center fw-bold" style="width:35px;height:35px;">東</div>
-                        <div class="bg-white p-3 rounded-3 shadow-sm border small" style="max-width: 80%;">關於訂單 I260415007，胚布因染整問題需延後兩天。</div>
-                    </div>
-                    <div class="d-flex flex-row-reverse mb-4">
-                        <div class="bg-primary text-white rounded-circle ms-3 d-flex align-items-center justify-content-center fw-bold" style="width:35px;height:35px;">你</div>
-                        <div class="bg-primary text-white p-3 rounded-3 shadow-sm small" style="max-width: 80%;">收到，請務必確保品質。</div>
-                    </div>
-                </div>
-                <div class="input-group shadow-sm border rounded-3 bg-white">
-                    <textarea class="form-control border-0 px-3 py-3" rows="1" placeholder="輸入回覆..." style="resize:none;"></textarea>
-                    <button class="btn btn-primary px-4 border-0">發送</button>
-                </div>
-            </div>
         </div>
     </div>
 </div>
